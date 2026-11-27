@@ -28,6 +28,7 @@ st.markdown(
     .method-table th,.method-table td {padding:.65rem .7rem; border-bottom:1px solid #D7E1DA; text-align:left; vertical-align:top;}
     .method-table th {color:#58716B; background:#F1F5EC;}
     .method-table td:first-child {font-weight:750; color:#183F3A; width:34%;}
+    div[data-testid="stGraphVizChart"] {display:flex; justify-content:center;}
     @media(max-width:720px){.method-arrow{transform:rotate(90deg); margin:0 .2rem}.method-flow{flex-direction:column;align-items:stretch}.method-step{text-align:center}}
     </style>
     """,
@@ -121,9 +122,9 @@ st.graphviz_chart(
     """
     digraph Planner {
       rankdir=TB;
-      graph [pad="0.18", nodesep="0.24", ranksep="0.34", bgcolor="transparent"];
-      node [shape=box, style="rounded,filled", color="#9AA5A1", fontsize=10, margin="0.14,0.09", fontname="Arial"];
-      edge [color="#7D8B86", arrowsize=0.65, fontsize=9, fontname="Arial"];
+      graph [pad="0.10", nodesep="0.22", ranksep="0.30", size="6.8,4.8!", ratio="compress", bgcolor="transparent"];
+      node [shape=box, style="rounded,filled", color="#9AA5A1", fontsize=9, margin="0.11,0.07", fontname="Arial"];
+      edge [color="#7D8B86", arrowsize=0.55, fontsize=8, fontname="Arial"];
       start [label="Start", fillcolor="#F0EFEC"];
       input [label="Choose area, time, walking limit,\ninterests, audience and guide style", fillcolor="#DDEAF6"];
       validate [label="Validate bounded selections", shape=diamond, fillcolor="#F0EFEC"];
@@ -144,6 +145,12 @@ st.graphviz_chart(
       warning [label="Show validation message", fillcolor="#FFF0C8"];
       noroute [label="Explain that no route fits", fillcolor="#FFF0C8"];
 
+      {rank=same; start; input; validate; warning;}
+      {rank=same; load; filter; score; shortlist;}
+      {rank=same; order; limits; route; noroute;}
+      {rank=same; context; ai; llm; fallback;}
+      {rank=same; display; action; end;}
+
       start -> input -> validate;
       validate -> warning [label="No"];
       warning -> input [style=dashed];
@@ -161,7 +168,7 @@ st.graphviz_chart(
       action -> end [label="No"];
     }
     """,
-    width="stretch",
+    width="content",
 )
 with st.expander("How the outing-planner workflow operates", expanded=True):
     st.markdown(
@@ -181,9 +188,9 @@ st.graphviz_chart(
     """
     digraph Guide {
       rankdir=TB;
-      graph [pad="0.18", nodesep="0.24", ranksep="0.34", bgcolor="transparent"];
-      node [shape=box, style="rounded,filled", color="#9AA5A1", fontsize=10, margin="0.14,0.09", fontname="Arial"];
-      edge [color="#7D8B86", arrowsize=0.65, fontsize=9, fontname="Arial"];
+      graph [pad="0.10", nodesep="0.22", ranksep="0.30", size="6.8,4.1!", ratio="compress", bgcolor="transparent"];
+      node [shape=box, style="rounded,filled", color="#9AA5A1", fontsize=9, margin="0.11,0.07", fontname="Arial"];
+      edge [color="#7D8B86", arrowsize=0.55, fontsize=8, fontname="Arial"];
       start [label="Start", fillcolor="#F0EFEC"];
       browse [label="Filter, search or use Surprise Me", fillcolor="#DDEAF6"];
       match [label="Matching places found?", shape=diamond, fillcolor="#F0EFEC"];
@@ -199,6 +206,11 @@ st.graphviz_chart(
       another [label="Explore or ask again?", shape=diamond, fillcolor="#F0EFEC"];
       end [label="End", fillcolor="#F0EFEC"];
 
+      {rank=same; start; browse; match; none;}
+      {rank=same; select; ask; context; ai;}
+      {rank=same; official; guard; llm;}
+      {rank=same; output; another; end;}
+
       start -> browse -> match;
       match -> none [label="No"];
       none -> browse [style=dashed];
@@ -213,7 +225,7 @@ st.graphviz_chart(
       another -> end [label="No"];
     }
     """,
-    width="stretch",
+    width="content",
 )
 with st.expander("How the cultural-guide workflow operates", expanded=True):
     st.markdown(
